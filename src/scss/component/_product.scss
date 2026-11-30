@@ -1688,6 +1688,12 @@
         @include transition3;
 
         &.nav-prev-swiper,
+        &.nav-next-swiper {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        &.nav-prev-swiper,
         &.thumbs-horizontal.nav-prev-thumbs {
             left: 8px;
         }
