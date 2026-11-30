@@ -142,7 +142,7 @@
                 }}
               </div>
             {% when 'external_video' %}
-              <div class="item">
+              <div class="item item-external-video" style="aspect-ratio: {{ first_image.aspect_ratio | default: '3 / 4' }};">
                 {%- assign video_class = 'tf-video js-' | append: media.host -%}
                 {%- if media.host == 'youtube' -%}
                   {{

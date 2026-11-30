@@ -1608,7 +1608,7 @@
 
         .item {
             position: relative;
-            // height: 100%;
+            height: 100%;
 
             img {
                 aspect-ratio: calc(115/153);
@@ -1680,8 +1680,6 @@
         position: absolute;
         width: 44px;
         height: 44px;
-        top: 50%;
-        transform: translateY(-50%);
         z-index: 10;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         opacity: 0;
@@ -1730,6 +1728,70 @@
             }
         }
     }
+
+    @include res(md) {
+        .tf-sw-nav {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .tf-sw-nav:not(.swiper-button-lock) {
+            @include flex(center, center);
+        }
+    }
+
+    .tf-product-media-thumbs {
+        .nav-thumb-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            height: 100%;
+            width: 100%;
+            z-index: 10;
+            padding-inline: 8px;
+            padding-block: 0;
+            flex-direction: row;
+
+            .tf-sw-nav {
+                pointer-events: auto;
+                position: relative;
+            }
+
+            .icon-vertical {
+                display: none;
+            }
+            .icon-horizontal {
+                display: inline-block;
+            }
+        }
+
+        &[data-direction="vertical"] {
+            @include res(xl, min) {
+                .nav-thumb-wrapper {
+                    flex-direction: column;
+                    padding-inline: 0;
+                    padding-block: 8px;
+
+                    .icon-vertical {
+                        display: inline-block;
+                    }
+                    .icon-horizontal {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        .tf-sw-nav-thumb:not(.swiper-button-lock) {
+            width: 32px;
+            height: 32px;
+            @include flex(center, center);
+        }
+    }
 }
 
 .flat-wrap-media-product {
@@ -1749,6 +1811,7 @@
 
             iframe {
                 width: 100%;
+                height: 100%;
             }
 
             img {
@@ -1828,22 +1891,6 @@
 
     @include res(xl) {
         width: 100%;
-    }
-
-    @include res(lg) {
-        .tf-product-media-main {
-            .item {
-                max-height: 550px;
-            }
-        }
-    }
-
-    @include res(sm) {
-        .tf-product-media-main {
-            .item {
-                max-height: 400px;
-            }
-        }
     }
 }
 
@@ -3132,6 +3179,13 @@
                         width: 100%;
                     }
                 }
+            }
+        }
+
+        .tf-product-media-main {
+            .thumbs-prev,
+            .thumbs-next {
+                display: none;
             }
         }
     }

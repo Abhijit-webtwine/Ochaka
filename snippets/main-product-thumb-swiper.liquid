@@ -111,19 +111,15 @@
     {% assign total_thumbs = total_thumbs | plus: 1 %}
   {% endif %}
   {% if total_thumbs > 1 %}
-    <div class="tf-sw-nav tf-sw-nav-thumb nav-prev-thumbs {% if direction == 'vertical' %}thumbs-vertical{% else %}thumbs-horizontal{% endif %}">
-      {% if direction == 'vertical' %}
-        <i class="icon icon-caret-up"></i>
-      {% else %}
-        <i class="icon icon-caret-left"></i>
-      {% endif %}
-    </div>
-    <div class="tf-sw-nav tf-sw-nav-thumb nav-next-thumbs {% if direction == 'vertical' %}thumbs-vertical{% else %}thumbs-horizontal{% endif %}">
-      {% if direction == 'vertical' %}
-        <i class="icon icon-caret-down"></i>
-      {% else %}
-        <i class="icon icon-caret-right"></i>
-      {% endif %}
+    <div class="nav-thumb-wrapper">
+      <div class="tf-sw-nav tf-sw-nav-thumb nav-prev-thumbs">
+        <i class="icon icon-caret-up icon-vertical"></i>
+        <i class="icon icon-caret-left icon-horizontal"></i>
+      </div>
+      <div class="tf-sw-nav tf-sw-nav-thumb nav-next-thumbs">
+        <i class="icon icon-caret-down icon-vertical"></i>
+        <i class="icon icon-caret-right icon-horizontal"></i>
+      </div>
     </div>
   {% endif %}
 </div>
